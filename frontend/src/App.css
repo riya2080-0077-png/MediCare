@@ -1,0 +1,142 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f9ff;
+  color: #1e293b;
+}
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background-color: white;
+}
+
+.logo {
+  color: #087f8c;
+  font-size: 28px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #087f8c;
+}
+
+.login-btn,
+.primary-btn {
+  background-color: #087f8c;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Hero section */
+.hero-section {
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+  background-color: #e0f4f4;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.4;
+  color: #123b4a;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.4;
+  color: #123b4a;
+  margin-bottom: 20px;
+}
+
+/* Welcome section */
+.doctors-section {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.doctors-section h2 {
+  font-size: 32px;
+  color: #087f8c;
+  margin-bottom: 15px;
+}
+
+.doctors-section p {
+  color: #64748b;
+  font-size: 17px;
+}
+
+
+/* Doctor cards */
+.doctor-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  margin-top: 40px;
+  flex-wrap: nowrap;
+}
+
+.doctor-card {
+  background-color: white;
+  width: 280px;
+  flex: 1;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.doctor-card {
+  background-color: white;
+  width: 280px;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.doctor-card h3 {
+  color: #123b4a;
+  margin-bottom: 15px;
+}
+
+.doctor-card p {
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.doctor-card button {
+  margin-top: 12px;
+}
+
+.doctor-card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
