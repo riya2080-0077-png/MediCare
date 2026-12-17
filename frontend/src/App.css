@@ -1,4 +1,6 @@
 
+/* ===== GLOBAL STYLES ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +13,8 @@ body {
   color: #1e293b;
 }
 
-/* Navigation bar */
+/* ===== HOME PAGE NAVIGATION ===== */
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -49,9 +52,11 @@ body {
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
+  text-decoration: none;
 }
 
-/* Hero section */
+/* ===== HOME PAGE HERO ===== */
+
 .hero-section {
   min-height: 450px;
   display: flex;
@@ -67,14 +72,8 @@ body {
   margin-bottom: 20px;
 }
 
-.hero-content h1 {
-  font-size: 52px;
-  line-height: 1.4;
-  color: #123b4a;
-  margin-bottom: 20px;
-}
+/* ===== HOME PAGE DOCTORS ===== */
 
-/* Welcome section */
 .doctors-section {
   text-align: center;
   padding: 70px 20px;
@@ -91,8 +90,6 @@ body {
   font-size: 17px;
 }
 
-
-/* Doctor cards */
 .doctor-container {
   display: flex;
   flex-direction: row;
@@ -100,22 +97,13 @@ body {
   align-items: stretch;
   gap: 25px;
   margin-top: 40px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .doctor-card {
   background-color: white;
   width: 280px;
   flex: 1;
-  padding: 30px 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  text-align: center;
-}
-
-.doctor-card {
-  background-color: white;
-  width: 280px;
   padding: 30px 20px;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -139,4 +127,251 @@ body {
 .doctor-card:hover {
   transform: translateY(-5px);
   transition: 0.3s;
+}
+
+/* ===== PROFESSIONAL REGISTER PAGE ===== */
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  font-family: Arial, sans-serif;
+  background: #f4f8fc;
+}
+
+/* LEFT SECTION */
+
+.register-left {
+  width: 42%;
+  background: linear-gradient(145deg, #075b9b, #063b70);
+  color: white;
+  padding: 55px 65px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.register-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand-icon {
+  background: white;
+  color: #0875bd;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.register-welcome {
+  max-width: 450px;
+}
+
+.welcome-tag {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a9d9ff;
+  font-weight: bold;
+}
+
+.register-welcome h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.register-welcome p {
+  color: #d4e8fa;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.welcome-features {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #e8f5ff;
+  font-size: 14px;
+}
+
+.left-footer {
+  color: #a9cce8;
+  font-size: 12px;
+}
+
+/* RIGHT SECTION */
+
+.register-right {
+  width: 58%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 45px 30px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 470px;
+  background: white;
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(20, 65, 100, 0.09);
+}
+
+.form-tag {
+  color: #0878bd;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.register-heading h2 {
+  color: #163b5c;
+  font-size: 30px;
+  margin: 12px 0 8px;
+}
+
+.register-heading p {
+  color: #7b8997;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #29445d;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dce5ed;
+  border-radius: 8px;
+  background: #fbfdff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #1684c5;
+  box-shadow: 0 0 0 3px rgba(22, 132, 197, 0.1);
+  background: white;
+}
+
+.form-group input::placeholder {
+  color: #aab5c0;
+}
+
+.register-submit {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #0879bd, #075b9b);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.register-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(8, 121, 189, 0.25);
+}
+
+.register-bottom {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.register-bottom p {
+  color: #718096;
+  font-size: 13px;
+}
+
+.register-bottom span {
+  color: #0879bd;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-bottom .secure-text {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #91a0ae;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 850px) {
+  .register-page {
+    flex-direction: column;
+  }
+
+  .register-left,
+  .register-right {
+    width: 100%;
+  }
+
+  .register-left {
+    min-height: 350px;
+    padding: 35px;
+  }
+
+  .register-welcome h1 {
+    font-size: 36px;
+  }
+
+  .left-footer {
+    margin-top: 35px;
+  }
+
+  .register-right {
+    padding: 35px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 25px 20px;
+  }
+
+  .register-heading h2 {
+    font-size: 25px;
+  }
+}
+
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-auth .login-btn {
+  text-decoration: none;
 }

@@ -1,7 +1,10 @@
 
 import './App.css'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Register from './pages/Register'
+import Login from './pages/Login'
 
-function App() {
+function Home() {
   return (
     <>
       <nav className="navbar">
@@ -14,7 +17,15 @@ function App() {
           <a href="#contact">Contact</a>
         </div>
 
-        <button className="login-btn">Login</button>
+        <div className="nav-auth">
+  <Link to="/login" className="login-btn">
+    Login
+  </Link>
+
+  <Link to="/register" className="login-btn">
+    Register
+  </Link>
+</div>
       </nav>
 
       <section className="hero-section" id="home">
@@ -36,36 +47,46 @@ function App() {
         </div>
       </section>
 
-<section className="doctors-section" id="doctors">
-  <h2>Our Doctors</h2>
-  <p>Meet our experienced healthcare professionals.</p>
+      <section className="doctors-section" id="doctors">
+        <h2>Our Doctors</h2>
+        <p>Meet our experienced healthcare professionals.</p>
 
-  <div className="doctor-container">
+        <div className="doctor-container">
+          <div className="doctor-card">
+            <h3>Dr. Sarah Johnson</h3>
+            <p>Cardiologist</p>
+            <p>Experience: 8 Years</p>
+            <button className="primary-btn">Book Appointment</button>
+          </div>
 
-    <div className="doctor-card">
-      <h3>Dr. Sarah Johnson</h3>
-      <p>Cardiologist</p>
-      <p>Experience: 8 Years</p>
-      <button className="primary-btn">Book Appointment</button>
-    </div>
+          <div className="doctor-card">
+            <h3>Dr. Michael Smith</h3>
+            <p>Dermatologist</p>
+            <p>Experience: 6 Years</p>
+            <button className="primary-btn">Book Appointment</button>
+          </div>
 
-    <div className="doctor-card">
-      <h3>Dr. Michael Smith</h3>
-      <p>Dermatologist</p>
-      <p>Experience: 6 Years</p>
-      <button className="primary-btn">Book Appointment</button>
-    </div>
-
-    <div className="doctor-card">
-      <h3>Dr. Emily Brown</h3>
-      <p>Neurologist</p>
-      <p>Experience: 10 Years</p>
-      <button className="primary-btn">Book Appointment</button>
-    </div>
-
-  </div>
-</section>
+          <div className="doctor-card">
+            <h3>Dr. Emily Brown</h3>
+            <p>Neurologist</p>
+            <p>Experience: 10 Years</p>
+            <button className="primary-btn">Book Appointment</button>
+          </div>
+        </div>
+      </section>
     </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
