@@ -43,12 +43,13 @@ def doctor_list(request):
 
     for doctor in doctors:
         doctor_data.append({
-            'name': doctor.name,
-            'specialization': doctor.specialization,
-            'qualification': doctor.qualification,
-            'experience': doctor.experience,
-            'consultation_fee': doctor.consultation_fee
-        })
+    'id': doctor.id,
+    'name': doctor.name,
+    'specialization': doctor.specialization,
+    'qualification': doctor.qualification,
+    'experience': doctor.experience,
+    'consultation_fee': doctor.consultation_fee
+})
 
     return Response(
         doctor_data,
