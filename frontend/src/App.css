@@ -375,3 +375,617 @@ body {
 .nav-auth .login-btn {
   text-decoration: none;
 }
+
+
+
+/* Appointment Success Popup */
+
+.success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.success-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: popupShow 0.3s ease;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 45px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.success-modal h2 {
+  color: #166534;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.success-modal p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.success-close-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.success-close-btn:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* Colorful Book Appointment Page */
+
+.booking-page {
+  min-height: 85vh;
+  padding: 45px 25px;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe, #f0fdf4);
+  border-radius: 18px;
+}
+
+.booking-page h1 {
+  color: #2563eb;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.booking-page > p {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.booking-form {
+  max-width: 650px;
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.12);
+  border: 1px solid #dbeafe;
+}
+
+.booking-form label {
+  display: block;
+  color: #334155;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.booking-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.booking-form button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-form button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 25px 15px;
+  }
+
+  .booking-form {
+    padding: 22px 18px;
+  }
+
+  .booking-page h1 {
+    font-size: 26px;
+  }
+}
+
+
+
+/* My Appointments Design */
+
+.my-appointments-page {
+  min-height: 85vh;
+  padding: 40px 25px;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe, #f0fdf4);
+  border-radius: 18px;
+}
+
+.my-appointments-page h1 {
+  color: #2563eb;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.my-appointments-page > p {
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.appointment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.appointment-filters input,
+.appointment-filters select {
+  padding: 13px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #334155;
+  font-size: 14px;
+  outline: none;
+}
+
+.appointment-filters input {
+  min-width: 220px;
+  flex: 1;
+}
+
+.appointment-filters input:focus,
+.appointment-filters select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.appointments-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.10);
+}
+
+.appointments-table th {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  padding: 17px 15px;
+  text-align: left;
+}
+
+.appointments-table td {
+  padding: 17px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.appointments-table tbody tr:hover {
+  background: #eff6ff;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-badge.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.status-badge.confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-badge.cancelled {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.no-appointments {
+  text-align: center;
+  padding: 30px !important;
+}
+
+@media (max-width: 650px) {
+  .my-appointments-page {
+    padding: 25px 12px;
+  }
+
+  .my-appointments-page h1 {
+    font-size: 26px;
+  }
+
+  .appointments-table {
+    font-size: 12px;
+  }
+
+  .appointments-table th,
+  .appointments-table td {
+    padding: 12px 8px;
+  }
+}
+
+
+/* Cancel Appointment Button */
+
+.cancel-appointment-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-appointment-btn:hover {
+  background: #dc2626;
+  color: white;
+  transform: translateY(-2px);
+}
+
+
+
+/* Custom Cancel Confirmation Modal */
+
+.cancel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.cancel-modal {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 35px 28px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: popupShow 0.3s ease;
+}
+
+.cancel-modal-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 42px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancel-modal h2 {
+  color: #1e293b;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.cancel-modal p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.cancel-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.keep-appointment-btn,
+.confirm-cancel-btn {
+  flex: 1;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.keep-appointment-btn {
+  background: #e0f2fe;
+  color: #2563eb;
+}
+
+.keep-appointment-btn:hover {
+  background: #bfdbfe;
+}
+
+.confirm-cancel-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.confirm-cancel-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 450px) {
+  .cancel-modal {
+    padding: 28px 18px;
+  }
+
+  .cancel-modal-actions {
+    flex-direction: column;
+  }
+}
+
+
+
+/* Doctor Dashboard */
+
+.doctor-dashboard {
+  padding: 35px;
+  min-height: 80vh;
+  background: #f4f7fc;
+}
+
+.doctor-dashboard h1 {
+  color: #173b68;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.doctor-dashboard > p {
+  color: #68778b;
+  margin-bottom: 30px;
+}
+
+.doctor-stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.doctor-stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #2475d0;
+  transition: transform 0.2s;
+}
+
+.doctor-stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.doctor-stat-card h3 {
+  color: #68778b;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.doctor-stat-card h2 {
+  color: #173b68;
+  font-size: 32px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .doctor-stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .doctor-stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-dashboard {
+    padding: 20px;
+  }
+}
+
+
+/* Patient and Doctor Account Selection */
+
+.account-type-selection {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.account-type-btn {
+  flex: 1;
+  padding: 13px;
+  border: 2px solid #dce5ef;
+  border-radius: 10px;
+  background: white;
+  color: #34506e;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.account-type-btn:hover {
+  border-color: #2475d0;
+}
+
+.account-type-btn.active {
+  background: #eaf3ff;
+  border-color: #2475d0;
+  color: #1765b5;
+}
+
+
+/* Login Success Popup */
+
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 35, 65, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.success-popup {
+  background: white;
+  width: 350px;
+  max-width: 90%;
+  padding: 35px 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: popupScale 0.35s ease;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  background: #d1fae5;
+  color: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: bold;
+  margin: 0 auto 20px;
+}
+
+.success-popup h2 {
+  color: #173b68;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.success-popup p {
+  color: #52657c;
+  margin-bottom: 12px;
+}
+
+.success-popup span {
+  color: #059669;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

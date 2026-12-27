@@ -1,10 +1,73 @@
 
+import { useState } from 'react'
 import '../App.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Login() {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [showSuccess, setShowSuccess] = useState(false)
+
+  const navigate = useNavigate()
+
+  const handleLogin = async (e) => {
+    e.preventDefault()
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/api/accounts/login/',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            username: username,
+            password: password,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (response.ok) {
+        localStorage.setItem('token', data.token)
+
+        setShowSuccess(true)
+
+        setTimeout(() => {
+          if (data.role === 'patient') {
+            navigate('/patient-dashboard')
+          } else if (data.role === 'doctor') {
+            navigate('/doctor-dashboard')
+          } else {
+            alert('Unknown account role.')
+          }
+        }, 1200)
+
+      } else {
+        alert(data.error || 'Invalid username or password!')
+      }
+
+    } catch (error) {
+      console.log('Error:', error)
+      alert('Something went wrong!')
+    }
+  }
+
   return (
     <div className="register-page">
+
+      {showSuccess && (
+        <div className="success-overlay">
+          <div className="success-popup">
+            <div className="success-icon">✓</div>
+            <h2>Login Successful!</h2>
+            <p>Welcome back to MediCare.</p>
+            <span>Redirecting to your dashboard...</span>
+          </div>
+        </div>
+      )}
 
       <div className="register-left">
         <div className="register-brand">
@@ -48,12 +111,14 @@ function Login() {
             <p>Enter your credentials to access your account.</p>
           </div>
 
-          <form>
+          <form onSubmit={handleLogin}>
             <div className="form-group">
               <label>Username</label>
               <input
                 type="text"
                 placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 required
               />
             </div>
@@ -63,6 +128,8 @@ function Login() {
               <input
                 type="password"
                 placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
             </div>
@@ -74,8 +141,9 @@ function Login() {
 
           <div className="register-bottom">
             <p>
-               Don't have an account? <Link to="/register">Register</Link>
+              Don't have an account? <Link to="/register">Register</Link>
             </p>
+
             <p className="secure-text">
               🔒 Your information is kept secure.
             </p>
@@ -83,7 +151,6 @@ function Login() {
 
         </div>
       </div>
-
     </div>
   )
 }

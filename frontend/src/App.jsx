@@ -1,8 +1,14 @@
 
 import './App.css'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+
 import Register from './pages/Register'
 import Login from './pages/Login'
+import PatientDashboard from './pages/PatientDashboard'
+import MyAppointments from './pages/MyAppointments'
+import FindDoctors from './pages/FindDoctors'
+import BookAppointment from './pages/BookAppointment'
+import DoctorDashboard from './pages/DoctorDashboard'
 
 function Home() {
   return (
@@ -18,14 +24,9 @@ function Home() {
         </div>
 
         <div className="nav-auth">
-  <Link to="/login" className="login-btn">
-    Login
-  </Link>
-
-  <Link to="/register" className="login-btn">
-    Register
-  </Link>
-</div>
+          <Link to="/login" className="login-btn">Login</Link>
+          <Link to="/register" className="login-btn">Register</Link>
+        </div>
       </nav>
 
       <section className="hero-section" id="home">
@@ -41,9 +42,9 @@ function Home() {
             Your healthcare journey starts here.
           </p>
 
-          <button className="primary-btn">
+          <Link to="/find-doctors" className="primary-btn">
             Find a Doctor
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -85,6 +86,12 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+
+        <Route path="/patient-dashboard" element={<PatientDashboard />} />
+        <Route path="/my-appointments" element={<MyAppointments />} />
+        <Route path="/find-doctors" element={<FindDoctors />} />
+        <Route path="/book-appointment" element={<BookAppointment />} />
+        <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
       </Routes>
     </BrowserRouter>
   )
